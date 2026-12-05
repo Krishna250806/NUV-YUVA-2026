@@ -1,0 +1,119 @@
+@import "./tokens.css";
+@import "./textures.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    background-color: var(--color-void);
+    color: var(--color-chrome);
+    font-family: var(--font-body);
+    font-size: 16px;
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  body {
+    min-height: 100dvh;
+    background-color: var(--color-void);
+    color: var(--color-chrome);
+    font-size: var(--text-body);
+    line-height: var(--leading-body);
+    overflow-x: clip;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1, h2, h3, h4 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+    max-width: 68ch;
+  }
+
+  /* High-visibility accent focus ring */
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background-color: var(--color-accent);
+    color: var(--color-void);
+  }
+}
+
+@layer utilities {
+  .font-condensed {
+    font-family: var(--font-condensed);
+    line-height: var(--leading-display);
+    letter-spacing: var(--tracking-condensed);
+  }
+
+  .font-extended {
+    font-family: var(--font-extended);
+    line-height: var(--leading-heading);
+    letter-spacing: var(--tracking-extended);
+  }
+
+  .font-marker {
+    font-family: var(--font-marker);
+  }
+
+  .font-stamp {
+    font-family: var(--font-stamp);
+  }
+
+  .label-track {
+    font-size: var(--text-label);
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+
+  .container-fest {
+    width: 100%;
+    max-width: var(--container-max);
+    margin-inline: auto;
+    padding-inline: var(--space-4);
+  }
+
+  @media (min-width: 768px) {
+    .container-fest {
+      padding-inline: var(--space-8);
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .container-fest {
+      padding-inline: var(--space-16);
+    }
+  }
+
+  .section-rhythm {
+    padding-block: var(--space-20);
+  }
+
+  @media (min-width: 1024px) {
+    .section-rhythm {
+      padding-block: var(--space-28);
+    }
+  }
+}
+
+/* Reduced-motion safety: replace motion/strobe/flicker with calm static states */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .animate-safe-beacon {
+    animation: none !important;
+  }
+}

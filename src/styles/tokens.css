@@ -1,0 +1,98 @@
+/* ============================================================================
+   NUV YUVA 6.0 — DESIGN TOKENS
+   Concept: "The Last Night of the Millennium" (Y2K 1998-2004 After-Dark Club)
+   ============================================================================ */
+
+:root {
+  /* --- COLOR PALETTE --- */
+  /* Near-black with subtle blue-violet cast (never pure #000) */
+  --color-void: #07060c;
+  --color-charcoal: #0f0d18;
+  --color-surface: #161324;
+  --color-surface-elevated: #1e1a30;
+
+  /* Cold silver & mirror-chrome highlights */
+  --color-chrome: #e6e9f2;
+  --color-silver: #b4b9cc;
+  --color-muted: #9ca1b8;
+
+  /* Committed primary electric accent: Acid Laser Green */
+  --color-accent: #c8ff1a;
+  --color-accent-dim: #96c700;
+  /* Tiny secondary accent reserved strictly for laser glints & 35mm date-stamps */
+  --color-laser-alt: #ff4d1a;
+
+  /* Photocopy flyer tones */
+  --color-paper: #dfddd6;
+  --color-paper-aged: #c9c6bc;
+  --color-toner: #111114;
+
+  /* Semantic / Status */
+  --color-danger: #ff3b5c;
+
+  /* --- TYPOGRAPHY --- */
+  --font-condensed: "Big Shoulders Display", Impact, "Arial Narrow", sans-serif;
+  --font-extended: "Unbounded", system-ui, sans-serif;
+  --font-body: "Inter Tight", system-ui, -apple-system, sans-serif;
+  --font-marker: "Permanent Marker", cursive;
+  --font-stamp: ui-monospace, "Courier New", monospace;
+
+  /* Fluid Type Scale (clamp) */
+  --text-hero: clamp(4.25rem, 15vw, 13.5rem);
+  --text-display: clamp(2.75rem, 7.5vw, 6.75rem);
+  --text-h1: clamp(2.125rem, 4.5vw, 4rem);
+  --text-h2: clamp(1.625rem, 3vw, 2.75rem);
+  --text-h3: clamp(1.25rem, 2vw, 1.75rem);
+  --text-body: clamp(0.95rem, 0.25vw + 0.9rem, 1.0625rem);
+  --text-label: clamp(0.6875rem, 0.2vw + 0.65rem, 0.8125rem);
+  --text-stamp: 0.75rem;
+
+  /* Line heights & tracking */
+  --leading-display: 0.96;
+  --leading-heading: 1.05;
+  --leading-body: 1.58;
+  --tracking-condensed: -0.02em;
+  --tracking-extended: -0.03em;
+  --tracking-label: 0.14em;
+
+  /* --- SPACING (4 / 8px system) --- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --space-28: 112px;
+  --space-36: 144px;
+  --container-max: 1280px;
+
+  /* --- RADII (mostly sharp 0-4px; rounded exceptions for stubs/wristbands) --- */
+  --radius-none: 0px;
+  --radius-sharp: 2px;
+  --radius-card: 4px;
+  --radius-stub: 8px;
+  --radius-band: 9999px;
+
+  /* --- BORDERS, SHADOWS & REALISTIC LIGHT GLOWS --- */
+  --border-hairline: rgba(230, 233, 242, 0.14);
+  --border-chrome: rgba(230, 233, 242, 0.36);
+  --border-accent: rgba(200, 255, 26, 0.55);
+
+  --glow-accent: 0 0 22px rgba(200, 255, 26, 0.35), 0 0 58px rgba(200, 255, 26, 0.12);
+  --glow-accent-strong: 0 0 28px rgba(200, 255, 26, 0.52), 0 0 84px rgba(200, 255, 26, 0.22);
+  --glow-chrome: 0 0 20px rgba(230, 233, 242, 0.22), 0 0 48px rgba(230, 233, 242, 0.08);
+  --shadow-flyer: 0 24px 48px -12px rgba(3, 2, 8, 0.85);
+  --shadow-edge-light:
+    inset 0 1px 0 rgba(230, 233, 242, 0.3),
+    inset 0 -1px 0 rgba(200, 255, 26, 0.16);
+
+  /* --- MOTION (2 reusable easing curves, 3 durations) --- */
+  --ease-snappy: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-glide: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --duration-fast: 150ms;
+  --duration-base: 320ms;
+  --duration-slow: 650ms;
+}

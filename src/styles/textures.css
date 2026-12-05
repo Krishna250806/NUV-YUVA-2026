@@ -1,0 +1,213 @@
+/* ============================================================================
+   NUV YUVA 6.0 — Y2K CLUB TEXTURES, PRINT & LIGHT UTILITIES
+   ============================================================================ */
+
+/* Film & xerox toner grain overlay (non-blocking pointer events) */
+.texture-grain {
+  position: relative;
+}
+.texture-grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.075;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  z-index: 2;
+}
+
+/* Xerox halftone dot grid */
+.texture-halftone {
+  background-image: radial-gradient(rgba(17, 17, 20, 0.28) 1px, transparent 1px);
+  background-size: 5px 5px;
+}
+
+.texture-halftone-dark {
+  background-image: radial-gradient(rgba(230, 233, 242, 0.11) 1px, transparent 1px);
+  background-size: 6px 6px;
+}
+
+/* Photocopy flyer paper base */
+.texture-xerox {
+  background-color: var(--color-paper);
+  color: var(--color-toner);
+  background-image:
+    radial-gradient(rgba(17, 17, 20, 0.16) 0.9px, transparent 0.9px),
+    linear-gradient(125deg, rgba(255, 255, 255, 0.25) 0%, rgba(17, 17, 20, 0.08) 100%);
+  background-size: 4px 4px, 100% 100%;
+  box-shadow: var(--shadow-flyer);
+}
+
+/* Misregistered print dual-channel edge */
+.texture-misregister {
+  text-shadow:
+    -1.5px 0 0 rgba(200, 255, 26, 0.55),
+    1.5px 0 0 rgba(255, 77, 26, 0.45);
+}
+
+/* Volumetric club haze / angled light shafts (no SaaS purple-blue gradients) */
+.texture-haze {
+  background-image:
+    radial-gradient(ellipse 65% 45% at 50% 0%, rgba(230, 233, 242, 0.08) 0%, transparent 70%),
+    conic-gradient(
+      from 195deg at 78% -10%,
+      transparent 0deg,
+      rgba(200, 255, 26, 0.065) 12deg,
+      transparent 28deg,
+      rgba(230, 233, 242, 0.045) 44deg,
+      transparent 60deg
+    );
+}
+
+/* Laser beam streak */
+.laser-beam {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(200, 255, 26, 0.18) 20%,
+    rgba(200, 255, 26, 0.92) 50%,
+    rgba(200, 255, 26, 0.18) 80%,
+    transparent 100%
+  );
+  box-shadow: 0 0 14px rgba(200, 255, 26, 0.7);
+}
+
+/* Torn paper edges */
+.torn-edge-top {
+  clip-path: polygon(
+    0% 6px, 4% 1px, 9% 5px, 14% 0px, 20% 6px, 26% 2px, 31% 7px, 38% 1px,
+    45% 6px, 51% 0px, 57% 5px, 63% 2px, 69% 7px, 75% 1px, 82% 5px, 88% 0px,
+    94% 6px, 100% 2px, 100% 100%, 0% 100%
+  );
+}
+
+.torn-edge-both {
+  clip-path: polygon(
+    0% 5px, 6% 1px, 12% 6px, 19% 0px, 25% 5px, 32% 2px, 39% 6px, 46% 1px,
+    53% 5px, 60% 0px, 68% 6px, 74% 2px, 81% 5px, 88% 1px, 95% 6px, 100% 2px,
+    100% calc(100% - 4px), 93% 100%, 86% calc(100% - 5px), 79% calc(100% - 1px),
+    72% calc(100% - 6px), 65% calc(100% - 2px), 58% 100%, 50% calc(100% - 5px),
+    43% calc(100% - 1px), 35% calc(100% - 6px), 28% calc(100% - 2px),
+    21% 100%, 13% calc(100% - 5px), 6% calc(100% - 1px), 0% calc(100% - 6px)
+  );
+}
+
+/* Masking tape strip holding paper scraps */
+.tape-strip {
+  background: linear-gradient(
+    90deg,
+    rgba(223, 221, 214, 0.22),
+    rgba(230, 233, 242, 0.34),
+    rgba(223, 221, 214, 0.2)
+  );
+  border-left: 1px dashed rgba(230, 233, 242, 0.25);
+  border-right: 1px dashed rgba(230, 233, 242, 0.25);
+  backdrop-filter: blur(2px);
+}
+
+/* Mirror-chrome specular lettering (use on key display words only) */
+.chrome-text {
+  background: linear-gradient(
+    180deg,
+    #ffffff 0%,
+    #e6e9f2 24%,
+    #7f859d 49%,
+    #252336 53%,
+    #b4b9cc 76%,
+    #f6f8ff 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 2px 10px rgba(230, 233, 242, 0.16));
+}
+
+/* Sharp outline display text */
+.outline-text {
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(230, 233, 242, 0.72);
+}
+
+.outline-text-accent {
+  color: rgba(7, 6, 12, 0.35);
+  -webkit-text-stroke: 2px var(--color-accent);
+}
+
+/* Edge-lit sharp panel */
+.edge-lit {
+  border: 1px solid var(--border-hairline);
+  box-shadow: var(--shadow-edge-light);
+}
+
+/* Disposable-camera orange LED date-stamp */
+.date-stamp {
+  font-family: var(--font-stamp);
+  font-size: var(--text-stamp);
+  letter-spacing: 0.16em;
+  color: var(--color-laser-alt);
+  text-shadow: 0 0 8px rgba(255, 77, 26, 0.65);
+}
+
+/* Holographic backstage pass sheen */
+.holo-foil {
+  background: linear-gradient(
+    118deg,
+    rgba(230, 233, 242, 0.05) 0%,
+    rgba(200, 255, 26, 0.16) 28%,
+    rgba(230, 233, 242, 0.24) 48%,
+    rgba(255, 77, 26, 0.1) 66%,
+    rgba(230, 233, 242, 0.04) 100%
+  );
+}
+
+/* Diagonal section cut */
+.diagonal-cut-bottom {
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 3.5vw), 0 100%);
+}
+.diagonal-cut-top {
+  clip-path: polygon(0 3.5vw, 100% 0, 100% 100%, 0 100%);
+}
+
+/* Safe subtle club glow pulse (<= 2Hz, disabled under reduced-motion) */
+@keyframes safe-beacon {
+  0%, 100% {
+    opacity: 0.75;
+    box-shadow: var(--glow-accent);
+  }
+  50% {
+    opacity: 1;
+    box-shadow: var(--glow-accent-strong);
+  }
+}
+
+.animate-safe-beacon {
+  animation: safe-beacon 2.4s var(--ease-glide) infinite;
+}
+
+@keyframes flowing-marquee {
+  0% {
+    transform: translate3d(0%, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-flowing-marquee {
+  animation: flowing-marquee 14s linear infinite;
+}
+
+@keyframes vinyl-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-vinyl-spin {
+  animation: vinyl-spin 4.2s linear infinite;
+}
+
