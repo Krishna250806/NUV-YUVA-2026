@@ -77,10 +77,11 @@ export function HomePage() {
         <div
           ref={backTypeRef}
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-[31dvh] sm:top-[20dvh] z-10 flex flex-col items-center justify-center text-center select-none will-change-transform px-3"
+          className="pointer-events-none absolute inset-x-0 top-[25dvh] sm:top-[20dvh] z-10 flex flex-col items-center justify-center text-center select-none will-change-transform px-3"
         >
-          <h1 className="font-condensed font-black uppercase leading-[0.84] tracking-tight text-[clamp(3.6rem,17vw,14.5rem)] chrome-text opacity-95 whitespace-nowrap select-none">
-            {HOME_COPY.hero.wordTop}
+          <h1 className="font-condensed font-black uppercase leading-[0.82] tracking-tight text-[clamp(4.75rem,24vw,14.5rem)] sm:text-[clamp(4.5rem,17vw,14.5rem)] chrome-text opacity-95 whitespace-nowrap select-none">
+            <span className="block sm:inline">NUV</span>{" "}
+            <span className="block sm:inline">YUVA</span>
           </h1>
         </div>
 
@@ -94,7 +95,7 @@ export function HomePage() {
           <Badge variant="wristband" className="pointer-events-auto">
             {FEST_META.eventDatesLabel}
           </Badge>
-          <span className="label-track text-[9px] sm:text-label text-silver bg-void/75 px-2.5 sm:px-3 py-1 border border-chrome/20 backdrop-blur-sm">
+          <span className="label-track text-[9px] sm:text-label text-silver/90 sm:bg-void/75 sm:px-3 sm:py-1 sm:border sm:border-chrome/20 sm:backdrop-blur-sm">
             {HOME_COPY.hero.eyebrow}
           </span>
         </div>
