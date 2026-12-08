@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
-import { Canvas, useFrame } from "@react-three/fiber";
+import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { Environment, Lightformer } from "@react-three/drei";
 import { Bloom, ChromaticAberration, EffectComposer, Noise } from "@react-three/postprocessing";
 import { BlendFunction } from "postprocessing";
@@ -85,11 +85,14 @@ function InstancedMirrorBall({
   const ballSpinRef = useRef<THREE.Group>(null);
   const tilesMeshRef = useRef<THREE.InstancedMesh>(null);
   const spotsRef = useRef<THREE.Group>(null);
+  const { viewport } = useThree();
 
-  const radius = isMobile ? 0.96 : 1.16;
+  const radius = isMobile ? 0.88 : 1.16;
   const latSteps = isMobile ? 20 : 28;
   const baseLonSteps = isMobile ? 36 : 52;
   const tileSize = ((2 * Math.PI * radius) / baseLonSteps) * 0.93;
+  // Clamp sphere width to <= 54% of narrow portrait mobile viewports so it never swallows the screen
+  const viewportFitScale = Math.min(1, (viewport.width * 0.54) / (radius * 2));
 
   const tiles = useMemo(
     () => buildMirrorTiles(latSteps, baseLonSteps, radius),
@@ -154,10 +157,11 @@ function InstancedMirrorBall({
       );
     }
 
-    // Ball-drop descent and subtle scale growth on scroll
+    // Ball-drop descent and subtle scale growth on scroll, clamped to mobile viewport width
     if (dropGroupRef.current) {
-      const targetY = -3.75 - scrollP * 0.65;
-      const targetScale = 1 + scrollP * 0.1;
+      const restY = isMobile ? -3.52 : -3.75;
+      const targetY = restY - scrollP * 0.6;
+      const targetScale = viewportFitScale * (1 + scrollP * 0.1);
       dropGroupRef.current.position.y = THREE.MathUtils.lerp(
         dropGroupRef.current.position.y,
         targetY,

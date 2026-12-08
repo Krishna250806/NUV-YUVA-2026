@@ -225,7 +225,7 @@ export function EventsPage() {
 
                     <h2
                       className={cn(
-                        "font-condensed font-black uppercase leading-[0.9] tracking-tight",
+                        "font-condensed font-black uppercase leading-[0.9] tracking-tight break-words",
                         ev.importance === "headliner"
                           ? "text-chrome group-hover:text-accent"
                           : "text-silver group-hover:text-chrome",

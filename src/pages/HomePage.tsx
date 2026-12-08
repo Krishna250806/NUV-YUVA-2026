@@ -77,9 +77,9 @@ export function HomePage() {
         <div
           ref={backTypeRef}
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-[20dvh] sm:top-[18dvh] z-10 flex flex-col items-center justify-center text-center select-none will-change-transform px-2"
+          className="pointer-events-none absolute inset-x-0 top-[24dvh] sm:top-[18dvh] z-10 flex flex-col items-center justify-center text-center select-none will-change-transform px-3"
         >
-          <h1 className="font-condensed font-black uppercase leading-[0.84] tracking-tight text-[clamp(4.25rem,17.5vw,14.5rem)] chrome-text opacity-90 whitespace-nowrap select-none">
+          <h1 className="font-condensed font-black uppercase leading-[0.84] tracking-tight text-[clamp(3.4rem,16.5vw,14.5rem)] chrome-text opacity-90 whitespace-nowrap select-none">
             {HOME_COPY.hero.wordTop}
           </h1>
         </div>
@@ -90,11 +90,11 @@ export function HomePage() {
         </div>
 
         {/* Top eyebrow strip */}
-        <div className="container-fest relative z-30 flex flex-wrap items-center justify-between gap-3 pointer-events-none">
+        <div className="container-fest relative z-30 flex flex-wrap items-center justify-between gap-2 sm:gap-3 pointer-events-none">
           <Badge variant="wristband" className="pointer-events-auto">
             {FEST_META.eventDatesLabel}
           </Badge>
-          <span className="label-track text-silver bg-void/75 px-3 py-1.5 border border-chrome/20 backdrop-blur-sm">
+          <span className="label-track text-[10px] sm:text-label text-silver bg-void/75 px-2.5 sm:px-3 py-1.5 border border-chrome/20 backdrop-blur-sm">
             {HOME_COPY.hero.eyebrow}
           </span>
         </div>
@@ -104,31 +104,31 @@ export function HomePage() {
           ref={frontTypeRef}
           className="container-fest relative z-30 mt-auto will-change-transform"
         >
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-            <div className="pointer-events-none select-none space-y-2.5">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 sm:gap-6">
+            <div className="pointer-events-none select-none space-y-2">
               <div className="flex items-baseline gap-3">
-                <span className="font-condensed font-black uppercase leading-[0.86] tracking-tight text-[clamp(4.5rem,13.5vw,11.5rem)] outline-text-accent select-none drop-shadow-[0_0_24px_rgba(200,255,26,0.28)]">
+                <span className="font-condensed font-black uppercase leading-[0.86] tracking-tight text-[clamp(3.75rem,13.5vw,11.5rem)] outline-text-accent select-none drop-shadow-[0_0_24px_rgba(200,255,26,0.28)]">
                   {HOME_COPY.hero.wordBottom}
                 </span>
                 <GlintStar size={30} points={8} className="text-chrome hidden sm:block mb-3" />
               </div>
 
-              <p className="label-track text-chrome bg-void/85 inline-block px-3 py-1.5 border-l-2 border-accent backdrop-blur-sm">
+              <p className="label-track text-[10px] sm:text-label text-chrome bg-void/85 inline-block px-2.5 sm:px-3 py-1.5 border-l-2 border-accent backdrop-blur-sm">
                 {HOME_COPY.hero.subline}
               </p>
             </div>
 
-            <div className="flex flex-col items-start lg:items-end gap-4">
-              <div className="flex flex-wrap items-center gap-3">
-                <MagneticWrap>
-                  <Button asChild variant="primary" size="lg">
+            <div className="flex flex-col items-stretch sm:items-start lg:items-end gap-3 sm:gap-4">
+              <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2.5 sm:gap-3">
+                <MagneticWrap className="w-full sm:w-auto">
+                  <Button asChild variant="primary" size="lg" className="w-full sm:w-auto">
                     <Link to="/register">
                       {HOME_COPY.hero.primaryCta}
                       <ArrowUpRight className="w-4 h-4" />
                     </Link>
                   </Button>
                 </MagneticWrap>
-                <Button asChild variant="chrome" size="lg">
+                <Button asChild variant="chrome" size="lg" className="w-full sm:w-auto">
                   <Link to="/events">{HOME_COPY.hero.secondaryCta}</Link>
                 </Button>
               </div>

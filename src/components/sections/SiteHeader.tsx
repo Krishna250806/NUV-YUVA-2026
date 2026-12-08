@@ -41,7 +41,7 @@ export function SiteHeader() {
               className="text-accent transition-transform duration-fast ease-snappy group-hover:rotate-45"
             />
             <span className="flex flex-col leading-none">
-              <span className="font-condensed text-2xl sm:text-[26px] font-black uppercase tracking-tight text-chrome group-hover:text-accent transition-colors duration-fast">
+              <span className="font-condensed text-xl sm:text-[26px] font-black uppercase tracking-tight text-chrome group-hover:text-accent transition-colors duration-fast">
                 {FEST_META.name}
               </span>
               <span className="font-stamp text-[10px] tracking-[0.16em] text-muted uppercase">

@@ -146,10 +146,10 @@ export function LanyardPassCard({
         <div className="relative z-10">
           <h3
             className={cn(
-              "font-condensed font-black uppercase leading-[0.92] text-chrome tracking-tight",
+              "font-condensed font-black uppercase leading-[0.92] text-chrome tracking-tight break-words",
               variant === "core" && "text-3xl sm:text-4xl",
               variant === "lead" && "text-3xl sm:text-4xl",
-              variant === "crew" && "text-xl sm:text-2xl",
+              variant === "crew" && "text-lg sm:text-2xl",
             )}
           >
             {member.name}

@@ -83,7 +83,7 @@ export function MirrorBallHero({ scrollProgressRef }: MirrorBallHeroProps) {
         aria-hidden="true"
         className="w-[1.5px] h-28 bg-gradient-to-b from-chrome/25 via-chrome/80 to-accent -mb-2"
       />
-      <MirrorBallCanvas size={isMobile ? 220 : 300} />
+      <MirrorBallCanvas size={isMobile ? 160 : 280} />
     </div>
   );
 

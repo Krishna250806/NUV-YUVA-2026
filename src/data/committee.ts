@@ -118,8 +118,8 @@ function makeCrew(prefix: string, names: string[]): Member[] {
  */
 export const teams: Team[] = [
   {
-    slug: "technical-team",
-    name: "Technical Team",
+    slug: "technical",
+    name: "Technical",
     tagline: "24-hour midnight hackathons, stage rigs, web systems, and glitch-code sprints.",
     lead: {
       id: "tech-lead",
