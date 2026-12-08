@@ -73,13 +73,13 @@ export function HomePage() {
         aria-label="NUV Yuva 6.0 Hero"
         className="relative min-h-[100dvh] pt-24 pb-8 sm:pb-10 flex flex-col justify-between bg-void texture-haze texture-grain overflow-hidden"
       >
-        {/* Back display layer (behind the 3D mirror ball, positioned cleanly below eyebrow strip) */}
+        {/* Back display layer (behind the 3D mirror ball, clear of top eyebrow bar on mobile) */}
         <div
           ref={backTypeRef}
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-[24dvh] sm:top-[18dvh] z-10 flex flex-col items-center justify-center text-center select-none will-change-transform px-3"
+          className="pointer-events-none absolute inset-x-0 top-[31dvh] sm:top-[20dvh] z-10 flex flex-col items-center justify-center text-center select-none will-change-transform px-3"
         >
-          <h1 className="font-condensed font-black uppercase leading-[0.84] tracking-tight text-[clamp(3.4rem,16.5vw,14.5rem)] chrome-text opacity-90 whitespace-nowrap select-none">
+          <h1 className="font-condensed font-black uppercase leading-[0.84] tracking-tight text-[clamp(3.6rem,17vw,14.5rem)] chrome-text opacity-95 whitespace-nowrap select-none">
             {HOME_COPY.hero.wordTop}
           </h1>
         </div>
@@ -94,7 +94,7 @@ export function HomePage() {
           <Badge variant="wristband" className="pointer-events-auto">
             {FEST_META.eventDatesLabel}
           </Badge>
-          <span className="label-track text-[10px] sm:text-label text-silver bg-void/75 px-2.5 sm:px-3 py-1.5 border border-chrome/20 backdrop-blur-sm">
+          <span className="label-track text-[9px] sm:text-label text-silver bg-void/75 px-2.5 sm:px-3 py-1 border border-chrome/20 backdrop-blur-sm">
             {HOME_COPY.hero.eyebrow}
           </span>
         </div>

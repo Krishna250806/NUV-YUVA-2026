@@ -159,7 +159,7 @@ function InstancedMirrorBall({
 
     // Ball-drop descent and subtle scale growth on scroll, clamped to mobile viewport width
     if (dropGroupRef.current) {
-      const restY = isMobile ? -3.52 : -3.75;
+      const restY = isMobile ? -3.45 : -3.75;
       const targetY = restY - scrollP * 0.6;
       const targetScale = viewportFitScale * (1 + scrollP * 0.1);
       dropGroupRef.current.position.y = THREE.MathUtils.lerp(
@@ -183,15 +183,15 @@ function InstancedMirrorBall({
 
   return (
     <>
-      {/* Ceiling-anchored pendulum rig (mount at y = 3.95, ball centered near y = 0.2) */}
+      {/* Ceiling-anchored pendulum rig (mount at y = 3.95) */}
       <group ref={ceilingRigRef} position={[0, 3.95, 0]}>
-        {/* Long top suspension cable */}
-        <mesh position={[0, -2.15, 0]}>
-          <cylinderGeometry args={[0.01, 0.01, 4.3, 8]} />
+        {/* Top suspension cable terminates inside the ball core so it never pokes out below */}
+        <mesh position={[0, isMobile ? -1.72 : -1.87, 0]}>
+          <cylinderGeometry args={[0.01, 0.01, isMobile ? 3.44 : 3.74, 8]} />
           <meshStandardMaterial color="#d8deee" metalness={0.95} roughness={0.18} />
         </mesh>
 
-        <group ref={dropGroupRef} position={[0, -3.75, 0]}>
+        <group ref={dropGroupRef} position={[0, isMobile ? -3.45 : -3.75, 0]}>
           {/* Top collar cap */}
           <mesh position={[0, radius + 0.02, 0]}>
             <cylinderGeometry args={[0.11, 0.15, 0.09, 16]} />
@@ -361,6 +361,23 @@ export default function MirrorBallScene({
           rotation={[-Math.PI / 2, 0, 0]}
           scale={[7, 1.8, 1]}
           color="#8f98c9"
+        />
+        {/* Front fill lightformers so center-facing mirror tiles catch cold chrome & acid glints */}
+        <Lightformer
+          form="rect"
+          intensity={1.65}
+          position={[0, 1.4, 5]}
+          rotation={[0, Math.PI, 0]}
+          scale={[6.5, 2.4, 1]}
+          color="#e2e7f7"
+        />
+        <Lightformer
+          form="ring"
+          intensity={1.4}
+          position={[-2.1, -0.8, 4.6]}
+          rotation={[0, Math.PI, 0]}
+          scale={[2.4, 2.4, 1]}
+          color="#c8ff1a"
         />
       </Environment>
 
